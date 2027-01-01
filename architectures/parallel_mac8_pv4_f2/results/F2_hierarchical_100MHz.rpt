@@ -1,0 +1,41 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Wed Dec 23 14:55:36 2026
+| Host         : SAIRUTHVIK running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file {C:\Users\sairu/OneDrive/Desktop/Att_Acc/architectures/parallel_mac8_pv4_f2/results/F2_hierarchical_100MHz.rpt}
+| Design       : attention_fpga_top_f2
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|          Instance         |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| attention_fpga_top_f2     |                         (top) |      14265 |      14265 |       0 |    0 | 40642 |      0 |      0 |         22 |
+|   (attention_fpga_top_f2) |                         (top) |       1970 |       1970 |       0 |    0 |  5126 |      0 |      0 |          0 |
+|   u_attention             |              attention_top_f2 |      12295 |      12295 |       0 |    0 | 35516 |      0 |      0 |         22 |
+|     (u_attention)         |              attention_top_f2 |         16 |         16 |       0 |    0 |  5412 |      0 |      0 |          0 |
+|     u_matrix              |          matrix_multiplier_f2 |        880 |        880 |       0 |    0 |  7035 |      0 |      0 |          8 |
+|     u_scale               |               scaling_unit_f2 |       5282 |       5282 |       0 |    0 | 13454 |      0 |      0 |          2 |
+|     u_softmax             |               softmax_unit_f2 |       2151 |       2151 |       0 |    0 |  1938 |      0 |      0 |          8 |
+|       (u_softmax)         |               softmax_unit_f2 |       1939 |       1939 |       0 |    0 |  1938 |      0 |      0 |          8 |
+|       LANE[0].rom         |                       exp_lut |         54 |         54 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       LANE[1].rom         |                     exp_lut_0 |         54 |         54 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       LANE[2].rom         |                     exp_lut_1 |         54 |         54 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       LANE[3].rom         |                     exp_lut_2 |         54 |         54 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     u_value               | attention_value_multiplier_f2 |       4033 |       4033 |       0 |    0 |  7677 |      0 |      0 |          4 |
++---------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,1157 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Mon Dec 21 09:56:02 2026
+| Host         : SAIRUTHVIK running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -file C:/Users/sairu/OneDrive/Desktop/Att_Acc/architectures/parallel_mac8_pv4_e1/results/impl_critical_paths_110MHz.rpt
+| Design       : attention_fpga_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.511ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a1_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx1_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.548ns  (logic 4.717ns (55.182%)  route 3.831ns (44.818%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.859ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.799     4.859    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X50Y37         FDCE                                         r  u_attention/u_softmax/a1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y37         FDCE (Prop_fdce_C_Q)         0.518     5.377 r  u_attention/u_softmax/a1_reg[1]/Q
+                         net (fo=5, routed)           0.742     6.119    u_attention/u_softmax/a1[1]
+    SLICE_X43Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.243 r  u_attention/u_softmax/idx1[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.243    u_attention/u_softmax/idx1[3]_i_42_n_0
+    SLICE_X43Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.793 r  u_attention/u_softmax/idx1_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.793    u_attention/u_softmax/idx1_reg[3]_i_35_n_0
+    SLICE_X43Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.907 r  u_attention/u_softmax/idx1_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.907    u_attention/u_softmax/idx1_reg[3]_i_30_n_0
+    SLICE_X43Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.021 r  u_attention/u_softmax/idx1_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.021    u_attention/u_softmax/idx1_reg[3]_i_20_n_0
+    SLICE_X43Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.135 r  u_attention/u_softmax/idx1_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.135    u_attention/u_softmax/idx1_reg[3]_i_14_n_0
+    SLICE_X43Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.249 r  u_attention/u_softmax/idx1_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.249    u_attention/u_softmax/idx1_reg[6]_i_7_n_0
+    SLICE_X43Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.363 r  u_attention/u_softmax/idx1_reg[7]_i_21/CO[3]
+                         net (fo=1, routed)           0.000     7.363    u_attention/u_softmax/idx1_reg[7]_i_21_n_0
+    SLICE_X43Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.477 r  u_attention/u_softmax/idx1_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.477    u_attention/u_softmax/idx1_reg[7]_i_23_n_0
+    SLICE_X43Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.591 r  u_attention/u_softmax/idx1_reg[7]_i_24/CO[3]
+                         net (fo=1, routed)           0.000     7.591    u_attention/u_softmax/idx1_reg[7]_i_24_n_0
+    SLICE_X43Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.862 f  u_attention/u_softmax/idx1_reg[7]_i_22/CO[0]
+                         net (fo=34, routed)          0.869     8.731    u_attention/u_softmax/idx1_reg[7]_i_22_n_3
+    SLICE_X44Y41         LUT2 (Prop_lut2_I1_O)        0.373     9.104 r  u_attention/u_softmax/idx1[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.104    u_attention/u_softmax/idx1[3]_i_29_n_0
+    SLICE_X44Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.636 r  u_attention/u_softmax/idx1_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.636    u_attention/u_softmax/idx1_reg[3]_i_15_n_0
+    SLICE_X44Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.750 r  u_attention/u_softmax/idx1_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.750    u_attention/u_softmax/idx1_reg[3]_i_8_n_0
+    SLICE_X44Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.864 r  u_attention/u_softmax/idx1_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     9.864    u_attention/u_softmax/idx1_reg[3]_i_3_n_0
+    SLICE_X44Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.978 r  u_attention/u_softmax/idx1_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.978    u_attention/u_softmax/idx1_reg[3]_i_2_n_0
+    SLICE_X44Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.092 r  u_attention/u_softmax/idx1_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.092    u_attention/u_softmax/idx1_reg[6]_i_2_n_0
+    SLICE_X44Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.206 r  u_attention/u_softmax/idx1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.206    u_attention/u_softmax/idx1_reg[7]_i_4_n_0
+    SLICE_X44Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.320 r  u_attention/u_softmax/idx1_reg[7]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    10.320    u_attention/u_softmax/idx1_reg[7]_i_5_n_0
+    SLICE_X44Y48         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.633 f  u_attention/u_softmax/idx1_reg[7]_i_7/O[3]
+                         net (fo=1, routed)           0.958    11.591    u_attention/u_softmax/get_index3[31]
+    SLICE_X42Y47         LUT6 (Prop_lut6_I0_O)        0.306    11.897 f  u_attention/u_softmax/idx1[7]_i_6/O
+                         net (fo=1, routed)           0.350    12.247    u_attention/u_softmax/idx1[7]_i_6_n_0
+    SLICE_X42Y47         LUT6 (Prop_lut6_I5_O)        0.124    12.371 f  u_attention/u_softmax/idx1[7]_i_2/O
+                         net (fo=8, routed)           0.912    13.283    u_attention/u_softmax/get_index_return[7]
+    SLICE_X33Y44         LUT2 (Prop_lut2_I1_O)        0.124    13.407 r  u_attention/u_softmax/idx1[1]_i_1/O
+                         net (fo=1, routed)           0.000    13.407    u_attention/u_softmax/get_index_return[1]
+    SLICE_X33Y44         FDCE                                         r  u_attention/u_softmax/idx1_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X33Y44         FDCE                                         r  u_attention/u_softmax/idx1_reg[1]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X33Y44         FDCE (Setup_fdce_C_D)        0.031    13.917    u_attention/u_softmax/idx1_reg[1]
+  -------------------------------------------------------------------
+                         required time                         13.917    
+                         arrival time                         -13.407    
+  -------------------------------------------------------------------
+                         slack                                  0.511    
+
+Slack (MET) :             0.560ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a1_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx1_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.543ns  (logic 4.712ns (55.156%)  route 3.831ns (44.844%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.859ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.799     4.859    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X50Y37         FDCE                                         r  u_attention/u_softmax/a1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y37         FDCE (Prop_fdce_C_Q)         0.518     5.377 r  u_attention/u_softmax/a1_reg[1]/Q
+                         net (fo=5, routed)           0.742     6.119    u_attention/u_softmax/a1[1]
+    SLICE_X43Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.243 r  u_attention/u_softmax/idx1[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.243    u_attention/u_softmax/idx1[3]_i_42_n_0
+    SLICE_X43Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.793 r  u_attention/u_softmax/idx1_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.793    u_attention/u_softmax/idx1_reg[3]_i_35_n_0
+    SLICE_X43Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.907 r  u_attention/u_softmax/idx1_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.907    u_attention/u_softmax/idx1_reg[3]_i_30_n_0
+    SLICE_X43Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.021 r  u_attention/u_softmax/idx1_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.021    u_attention/u_softmax/idx1_reg[3]_i_20_n_0
+    SLICE_X43Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.135 r  u_attention/u_softmax/idx1_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.135    u_attention/u_softmax/idx1_reg[3]_i_14_n_0
+    SLICE_X43Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.249 r  u_attention/u_softmax/idx1_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.249    u_attention/u_softmax/idx1_reg[6]_i_7_n_0
+    SLICE_X43Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.363 r  u_attention/u_softmax/idx1_reg[7]_i_21/CO[3]
+                         net (fo=1, routed)           0.000     7.363    u_attention/u_softmax/idx1_reg[7]_i_21_n_0
+    SLICE_X43Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.477 r  u_attention/u_softmax/idx1_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.477    u_attention/u_softmax/idx1_reg[7]_i_23_n_0
+    SLICE_X43Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.591 r  u_attention/u_softmax/idx1_reg[7]_i_24/CO[3]
+                         net (fo=1, routed)           0.000     7.591    u_attention/u_softmax/idx1_reg[7]_i_24_n_0
+    SLICE_X43Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.862 f  u_attention/u_softmax/idx1_reg[7]_i_22/CO[0]
+                         net (fo=34, routed)          0.869     8.731    u_attention/u_softmax/idx1_reg[7]_i_22_n_3
+    SLICE_X44Y41         LUT2 (Prop_lut2_I1_O)        0.373     9.104 r  u_attention/u_softmax/idx1[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.104    u_attention/u_softmax/idx1[3]_i_29_n_0
+    SLICE_X44Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.636 r  u_attention/u_softmax/idx1_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.636    u_attention/u_softmax/idx1_reg[3]_i_15_n_0
+    SLICE_X44Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.750 r  u_attention/u_softmax/idx1_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.750    u_attention/u_softmax/idx1_reg[3]_i_8_n_0
+    SLICE_X44Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.864 r  u_attention/u_softmax/idx1_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     9.864    u_attention/u_softmax/idx1_reg[3]_i_3_n_0
+    SLICE_X44Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.978 r  u_attention/u_softmax/idx1_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.978    u_attention/u_softmax/idx1_reg[3]_i_2_n_0
+    SLICE_X44Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.092 r  u_attention/u_softmax/idx1_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.092    u_attention/u_softmax/idx1_reg[6]_i_2_n_0
+    SLICE_X44Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.206 r  u_attention/u_softmax/idx1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.206    u_attention/u_softmax/idx1_reg[7]_i_4_n_0
+    SLICE_X44Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.320 r  u_attention/u_softmax/idx1_reg[7]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    10.320    u_attention/u_softmax/idx1_reg[7]_i_5_n_0
+    SLICE_X44Y48         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.633 f  u_attention/u_softmax/idx1_reg[7]_i_7/O[3]
+                         net (fo=1, routed)           0.958    11.591    u_attention/u_softmax/get_index3[31]
+    SLICE_X42Y47         LUT6 (Prop_lut6_I0_O)        0.306    11.897 f  u_attention/u_softmax/idx1[7]_i_6/O
+                         net (fo=1, routed)           0.350    12.247    u_attention/u_softmax/idx1[7]_i_6_n_0
+    SLICE_X42Y47         LUT6 (Prop_lut6_I5_O)        0.124    12.371 f  u_attention/u_softmax/idx1[7]_i_2/O
+                         net (fo=8, routed)           0.912    13.283    u_attention/u_softmax/get_index_return[7]
+    SLICE_X33Y44         LUT2 (Prop_lut2_I1_O)        0.119    13.402 r  u_attention/u_softmax/idx1[2]_i_1/O
+                         net (fo=1, routed)           0.000    13.402    u_attention/u_softmax/get_index_return[2]
+    SLICE_X33Y44         FDCE                                         r  u_attention/u_softmax/idx1_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X33Y44         FDCE                                         r  u_attention/u_softmax/idx1_reg[2]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X33Y44         FDCE (Setup_fdce_C_D)        0.075    13.961    u_attention/u_softmax/idx1_reg[2]
+  -------------------------------------------------------------------
+                         required time                         13.961    
+                         arrival time                         -13.402    
+  -------------------------------------------------------------------
+                         slack                                  0.560    
+
+Slack (MET) :             0.600ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a2_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx2_reg[3]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.451ns  (logic 4.700ns (55.618%)  route 3.751ns (44.382%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.865ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.805     4.865    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X42Y38         FDCE                                         r  u_attention/u_softmax/a2_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y38         FDCE (Prop_fdce_C_Q)         0.518     5.383 r  u_attention/u_softmax/a2_reg[1]/Q
+                         net (fo=5, routed)           0.780     6.162    u_attention/u_softmax/a2[1]
+    SLICE_X38Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.286 r  u_attention/u_softmax/idx2[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.286    u_attention/u_softmax/idx2[3]_i_42_n_0
+    SLICE_X38Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     6.819 r  u_attention/u_softmax/idx2_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.819    u_attention/u_softmax/idx2_reg[3]_i_35_n_0
+    SLICE_X38Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.936 r  u_attention/u_softmax/idx2_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.936    u_attention/u_softmax/idx2_reg[3]_i_30_n_0
+    SLICE_X38Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.053 r  u_attention/u_softmax/idx2_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.053    u_attention/u_softmax/idx2_reg[3]_i_20_n_0
+    SLICE_X38Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.170 r  u_attention/u_softmax/idx2_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.170    u_attention/u_softmax/idx2_reg[3]_i_14_n_0
+    SLICE_X38Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.287 r  u_attention/u_softmax/idx2_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.287    u_attention/u_softmax/idx2_reg[6]_i_7_n_0
+    SLICE_X38Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.404 r  u_attention/u_softmax/idx2_reg[7]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.404    u_attention/u_softmax/idx2_reg[7]_i_20_n_0
+    SLICE_X38Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.521 r  u_attention/u_softmax/idx2_reg[7]_i_22/CO[3]
+                         net (fo=1, routed)           0.000     7.521    u_attention/u_softmax/idx2_reg[7]_i_22_n_0
+    SLICE_X38Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.638 r  u_attention/u_softmax/idx2_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.638    u_attention/u_softmax/idx2_reg[7]_i_23_n_0
+    SLICE_X38Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254     7.892 f  u_attention/u_softmax/idx2_reg[7]_i_21/CO[0]
+                         net (fo=34, routed)          1.023     8.915    u_attention/u_softmax/idx2_reg[7]_i_21_n_3
+    SLICE_X34Y39         LUT2 (Prop_lut2_I1_O)        0.367     9.282 r  u_attention/u_softmax/idx2[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.282    u_attention/u_softmax/idx2[3]_i_29_n_0
+    SLICE_X34Y39         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.795 r  u_attention/u_softmax/idx2_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.795    u_attention/u_softmax/idx2_reg[3]_i_15_n_0
+    SLICE_X34Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.912 r  u_attention/u_softmax/idx2_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.912    u_attention/u_softmax/idx2_reg[3]_i_8_n_0
+    SLICE_X34Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.029 r  u_attention/u_softmax/idx2_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.029    u_attention/u_softmax/idx2_reg[3]_i_3_n_0
+    SLICE_X34Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.146 r  u_attention/u_softmax/idx2_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.146    u_attention/u_softmax/idx2_reg[3]_i_2_n_0
+    SLICE_X34Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.263 r  u_attention/u_softmax/idx2_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.263    u_attention/u_softmax/idx2_reg[6]_i_2_n_0
+    SLICE_X34Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.380 r  u_attention/u_softmax/idx2_reg[7]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.380    u_attention/u_softmax/idx2_reg[7]_i_3_n_0
+    SLICE_X34Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.497 r  u_attention/u_softmax/idx2_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.497    u_attention/u_softmax/idx2_reg[7]_i_4_n_0
+    SLICE_X34Y46         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    10.812 f  u_attention/u_softmax/idx2_reg[7]_i_6/O[3]
+                         net (fo=1, routed)           0.821    11.633    u_attention/u_softmax/idx2_reg[7]_i_6_n_4
+    SLICE_X35Y45         LUT6 (Prop_lut6_I0_O)        0.307    11.940 f  u_attention/u_softmax/idx2[7]_i_5/O
+                         net (fo=1, routed)           0.413    12.353    u_attention/u_softmax/idx2[7]_i_5_n_0
+    SLICE_X35Y44         LUT6 (Prop_lut6_I5_O)        0.124    12.477 f  u_attention/u_softmax/idx2[7]_i_1/O
+                         net (fo=8, routed)           0.714    13.191    u_attention/u_softmax/idx2[7]_i_1_n_0
+    SLICE_X31Y43         LUT2 (Prop_lut2_I1_O)        0.124    13.315 r  u_attention/u_softmax/idx2[3]_i_1/O
+                         net (fo=1, routed)           0.000    13.315    u_attention/u_softmax/idx2[3]_i_1_n_0
+    SLICE_X31Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X31Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[3]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X31Y43         FDCE (Setup_fdce_C_D)        0.029    13.915    u_attention/u_softmax/idx2_reg[3]
+  -------------------------------------------------------------------
+                         required time                         13.915    
+                         arrival time                         -13.315    
+  -------------------------------------------------------------------
+                         slack                                  0.600    
+
+Slack (MET) :             0.627ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a2_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx2_reg[5]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.476ns  (logic 4.700ns (55.454%)  route 3.776ns (44.546%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.865ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.805     4.865    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X42Y38         FDCE                                         r  u_attention/u_softmax/a2_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y38         FDCE (Prop_fdce_C_Q)         0.518     5.383 r  u_attention/u_softmax/a2_reg[1]/Q
+                         net (fo=5, routed)           0.780     6.162    u_attention/u_softmax/a2[1]
+    SLICE_X38Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.286 r  u_attention/u_softmax/idx2[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.286    u_attention/u_softmax/idx2[3]_i_42_n_0
+    SLICE_X38Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     6.819 r  u_attention/u_softmax/idx2_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.819    u_attention/u_softmax/idx2_reg[3]_i_35_n_0
+    SLICE_X38Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.936 r  u_attention/u_softmax/idx2_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.936    u_attention/u_softmax/idx2_reg[3]_i_30_n_0
+    SLICE_X38Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.053 r  u_attention/u_softmax/idx2_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.053    u_attention/u_softmax/idx2_reg[3]_i_20_n_0
+    SLICE_X38Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.170 r  u_attention/u_softmax/idx2_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.170    u_attention/u_softmax/idx2_reg[3]_i_14_n_0
+    SLICE_X38Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.287 r  u_attention/u_softmax/idx2_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.287    u_attention/u_softmax/idx2_reg[6]_i_7_n_0
+    SLICE_X38Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.404 r  u_attention/u_softmax/idx2_reg[7]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.404    u_attention/u_softmax/idx2_reg[7]_i_20_n_0
+    SLICE_X38Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.521 r  u_attention/u_softmax/idx2_reg[7]_i_22/CO[3]
+                         net (fo=1, routed)           0.000     7.521    u_attention/u_softmax/idx2_reg[7]_i_22_n_0
+    SLICE_X38Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.638 r  u_attention/u_softmax/idx2_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.638    u_attention/u_softmax/idx2_reg[7]_i_23_n_0
+    SLICE_X38Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254     7.892 f  u_attention/u_softmax/idx2_reg[7]_i_21/CO[0]
+                         net (fo=34, routed)          1.023     8.915    u_attention/u_softmax/idx2_reg[7]_i_21_n_3
+    SLICE_X34Y39         LUT2 (Prop_lut2_I1_O)        0.367     9.282 r  u_attention/u_softmax/idx2[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.282    u_attention/u_softmax/idx2[3]_i_29_n_0
+    SLICE_X34Y39         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.795 r  u_attention/u_softmax/idx2_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.795    u_attention/u_softmax/idx2_reg[3]_i_15_n_0
+    SLICE_X34Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.912 r  u_attention/u_softmax/idx2_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.912    u_attention/u_softmax/idx2_reg[3]_i_8_n_0
+    SLICE_X34Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.029 r  u_attention/u_softmax/idx2_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.029    u_attention/u_softmax/idx2_reg[3]_i_3_n_0
+    SLICE_X34Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.146 r  u_attention/u_softmax/idx2_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.146    u_attention/u_softmax/idx2_reg[3]_i_2_n_0
+    SLICE_X34Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.263 r  u_attention/u_softmax/idx2_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.263    u_attention/u_softmax/idx2_reg[6]_i_2_n_0
+    SLICE_X34Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.380 r  u_attention/u_softmax/idx2_reg[7]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.380    u_attention/u_softmax/idx2_reg[7]_i_3_n_0
+    SLICE_X34Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.497 r  u_attention/u_softmax/idx2_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.497    u_attention/u_softmax/idx2_reg[7]_i_4_n_0
+    SLICE_X34Y46         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    10.812 f  u_attention/u_softmax/idx2_reg[7]_i_6/O[3]
+                         net (fo=1, routed)           0.821    11.633    u_attention/u_softmax/idx2_reg[7]_i_6_n_4
+    SLICE_X35Y45         LUT6 (Prop_lut6_I0_O)        0.307    11.940 f  u_attention/u_softmax/idx2[7]_i_5/O
+                         net (fo=1, routed)           0.413    12.353    u_attention/u_softmax/idx2[7]_i_5_n_0
+    SLICE_X35Y44         LUT6 (Prop_lut6_I5_O)        0.124    12.477 f  u_attention/u_softmax/idx2[7]_i_1/O
+                         net (fo=8, routed)           0.739    13.216    u_attention/u_softmax/idx2[7]_i_1_n_0
+    SLICE_X30Y43         LUT2 (Prop_lut2_I1_O)        0.124    13.340 r  u_attention/u_softmax/idx2[5]_i_1/O
+                         net (fo=1, routed)           0.000    13.340    u_attention/u_softmax/idx2[5]_i_1_n_0
+    SLICE_X30Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X30Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[5]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X30Y43         FDCE (Setup_fdce_C_D)        0.081    13.967    u_attention/u_softmax/idx2_reg[5]
+  -------------------------------------------------------------------
+                         required time                         13.967    
+                         arrival time                         -13.340    
+  -------------------------------------------------------------------
+                         slack                                  0.627    
+
+Slack (MET) :             0.642ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a1_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx1_reg[5]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.417ns  (logic 4.717ns (56.043%)  route 3.700ns (43.957%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.859ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.799     4.859    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X50Y37         FDCE                                         r  u_attention/u_softmax/a1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y37         FDCE (Prop_fdce_C_Q)         0.518     5.377 r  u_attention/u_softmax/a1_reg[1]/Q
+                         net (fo=5, routed)           0.742     6.119    u_attention/u_softmax/a1[1]
+    SLICE_X43Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.243 r  u_attention/u_softmax/idx1[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.243    u_attention/u_softmax/idx1[3]_i_42_n_0
+    SLICE_X43Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.793 r  u_attention/u_softmax/idx1_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.793    u_attention/u_softmax/idx1_reg[3]_i_35_n_0
+    SLICE_X43Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.907 r  u_attention/u_softmax/idx1_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.907    u_attention/u_softmax/idx1_reg[3]_i_30_n_0
+    SLICE_X43Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.021 r  u_attention/u_softmax/idx1_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.021    u_attention/u_softmax/idx1_reg[3]_i_20_n_0
+    SLICE_X43Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.135 r  u_attention/u_softmax/idx1_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.135    u_attention/u_softmax/idx1_reg[3]_i_14_n_0
+    SLICE_X43Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.249 r  u_attention/u_softmax/idx1_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.249    u_attention/u_softmax/idx1_reg[6]_i_7_n_0
+    SLICE_X43Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.363 r  u_attention/u_softmax/idx1_reg[7]_i_21/CO[3]
+                         net (fo=1, routed)           0.000     7.363    u_attention/u_softmax/idx1_reg[7]_i_21_n_0
+    SLICE_X43Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.477 r  u_attention/u_softmax/idx1_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.477    u_attention/u_softmax/idx1_reg[7]_i_23_n_0
+    SLICE_X43Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.591 r  u_attention/u_softmax/idx1_reg[7]_i_24/CO[3]
+                         net (fo=1, routed)           0.000     7.591    u_attention/u_softmax/idx1_reg[7]_i_24_n_0
+    SLICE_X43Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.862 f  u_attention/u_softmax/idx1_reg[7]_i_22/CO[0]
+                         net (fo=34, routed)          0.869     8.731    u_attention/u_softmax/idx1_reg[7]_i_22_n_3
+    SLICE_X44Y41         LUT2 (Prop_lut2_I1_O)        0.373     9.104 r  u_attention/u_softmax/idx1[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.104    u_attention/u_softmax/idx1[3]_i_29_n_0
+    SLICE_X44Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.636 r  u_attention/u_softmax/idx1_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.636    u_attention/u_softmax/idx1_reg[3]_i_15_n_0
+    SLICE_X44Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.750 r  u_attention/u_softmax/idx1_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.750    u_attention/u_softmax/idx1_reg[3]_i_8_n_0
+    SLICE_X44Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.864 r  u_attention/u_softmax/idx1_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     9.864    u_attention/u_softmax/idx1_reg[3]_i_3_n_0
+    SLICE_X44Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.978 r  u_attention/u_softmax/idx1_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.978    u_attention/u_softmax/idx1_reg[3]_i_2_n_0
+    SLICE_X44Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.092 r  u_attention/u_softmax/idx1_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.092    u_attention/u_softmax/idx1_reg[6]_i_2_n_0
+    SLICE_X44Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.206 r  u_attention/u_softmax/idx1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.206    u_attention/u_softmax/idx1_reg[7]_i_4_n_0
+    SLICE_X44Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.320 r  u_attention/u_softmax/idx1_reg[7]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    10.320    u_attention/u_softmax/idx1_reg[7]_i_5_n_0
+    SLICE_X44Y48         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.633 f  u_attention/u_softmax/idx1_reg[7]_i_7/O[3]
+                         net (fo=1, routed)           0.958    11.591    u_attention/u_softmax/get_index3[31]
+    SLICE_X42Y47         LUT6 (Prop_lut6_I0_O)        0.306    11.897 f  u_attention/u_softmax/idx1[7]_i_6/O
+                         net (fo=1, routed)           0.350    12.247    u_attention/u_softmax/idx1[7]_i_6_n_0
+    SLICE_X42Y47         LUT6 (Prop_lut6_I5_O)        0.124    12.371 f  u_attention/u_softmax/idx1[7]_i_2/O
+                         net (fo=8, routed)           0.780    13.151    u_attention/u_softmax/get_index_return[7]
+    SLICE_X33Y45         LUT2 (Prop_lut2_I1_O)        0.124    13.275 r  u_attention/u_softmax/idx1[5]_i_1/O
+                         net (fo=1, routed)           0.000    13.275    u_attention/u_softmax/get_index_return[5]
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[5]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X33Y45         FDCE (Setup_fdce_C_D)        0.031    13.917    u_attention/u_softmax/idx1_reg[5]
+  -------------------------------------------------------------------
+                         required time                         13.917    
+                         arrival time                         -13.275    
+  -------------------------------------------------------------------
+                         slack                                  0.642    
+
+Slack (MET) :             0.644ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a1_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx1_reg[3]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.413ns  (logic 4.717ns (56.070%)  route 3.696ns (43.930%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.859ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.799     4.859    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X50Y37         FDCE                                         r  u_attention/u_softmax/a1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y37         FDCE (Prop_fdce_C_Q)         0.518     5.377 r  u_attention/u_softmax/a1_reg[1]/Q
+                         net (fo=5, routed)           0.742     6.119    u_attention/u_softmax/a1[1]
+    SLICE_X43Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.243 r  u_attention/u_softmax/idx1[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.243    u_attention/u_softmax/idx1[3]_i_42_n_0
+    SLICE_X43Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.793 r  u_attention/u_softmax/idx1_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.793    u_attention/u_softmax/idx1_reg[3]_i_35_n_0
+    SLICE_X43Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.907 r  u_attention/u_softmax/idx1_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.907    u_attention/u_softmax/idx1_reg[3]_i_30_n_0
+    SLICE_X43Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.021 r  u_attention/u_softmax/idx1_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.021    u_attention/u_softmax/idx1_reg[3]_i_20_n_0
+    SLICE_X43Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.135 r  u_attention/u_softmax/idx1_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.135    u_attention/u_softmax/idx1_reg[3]_i_14_n_0
+    SLICE_X43Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.249 r  u_attention/u_softmax/idx1_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.249    u_attention/u_softmax/idx1_reg[6]_i_7_n_0
+    SLICE_X43Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.363 r  u_attention/u_softmax/idx1_reg[7]_i_21/CO[3]
+                         net (fo=1, routed)           0.000     7.363    u_attention/u_softmax/idx1_reg[7]_i_21_n_0
+    SLICE_X43Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.477 r  u_attention/u_softmax/idx1_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.477    u_attention/u_softmax/idx1_reg[7]_i_23_n_0
+    SLICE_X43Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.591 r  u_attention/u_softmax/idx1_reg[7]_i_24/CO[3]
+                         net (fo=1, routed)           0.000     7.591    u_attention/u_softmax/idx1_reg[7]_i_24_n_0
+    SLICE_X43Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.862 f  u_attention/u_softmax/idx1_reg[7]_i_22/CO[0]
+                         net (fo=34, routed)          0.869     8.731    u_attention/u_softmax/idx1_reg[7]_i_22_n_3
+    SLICE_X44Y41         LUT2 (Prop_lut2_I1_O)        0.373     9.104 r  u_attention/u_softmax/idx1[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.104    u_attention/u_softmax/idx1[3]_i_29_n_0
+    SLICE_X44Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.636 r  u_attention/u_softmax/idx1_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.636    u_attention/u_softmax/idx1_reg[3]_i_15_n_0
+    SLICE_X44Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.750 r  u_attention/u_softmax/idx1_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.750    u_attention/u_softmax/idx1_reg[3]_i_8_n_0
+    SLICE_X44Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.864 r  u_attention/u_softmax/idx1_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     9.864    u_attention/u_softmax/idx1_reg[3]_i_3_n_0
+    SLICE_X44Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.978 r  u_attention/u_softmax/idx1_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.978    u_attention/u_softmax/idx1_reg[3]_i_2_n_0
+    SLICE_X44Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.092 r  u_attention/u_softmax/idx1_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.092    u_attention/u_softmax/idx1_reg[6]_i_2_n_0
+    SLICE_X44Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.206 r  u_attention/u_softmax/idx1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.206    u_attention/u_softmax/idx1_reg[7]_i_4_n_0
+    SLICE_X44Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.320 r  u_attention/u_softmax/idx1_reg[7]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    10.320    u_attention/u_softmax/idx1_reg[7]_i_5_n_0
+    SLICE_X44Y48         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.633 f  u_attention/u_softmax/idx1_reg[7]_i_7/O[3]
+                         net (fo=1, routed)           0.958    11.591    u_attention/u_softmax/get_index3[31]
+    SLICE_X42Y47         LUT6 (Prop_lut6_I0_O)        0.306    11.897 f  u_attention/u_softmax/idx1[7]_i_6/O
+                         net (fo=1, routed)           0.350    12.247    u_attention/u_softmax/idx1[7]_i_6_n_0
+    SLICE_X42Y47         LUT6 (Prop_lut6_I5_O)        0.124    12.371 f  u_attention/u_softmax/idx1[7]_i_2/O
+                         net (fo=8, routed)           0.776    13.147    u_attention/u_softmax/get_index_return[7]
+    SLICE_X33Y45         LUT2 (Prop_lut2_I1_O)        0.124    13.271 r  u_attention/u_softmax/idx1[3]_i_1/O
+                         net (fo=1, routed)           0.000    13.271    u_attention/u_softmax/get_index_return[3]
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[3]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X33Y45         FDCE (Setup_fdce_C_D)        0.029    13.915    u_attention/u_softmax/idx1_reg[3]
+  -------------------------------------------------------------------
+                         required time                         13.915    
+                         arrival time                         -13.271    
+  -------------------------------------------------------------------
+                         slack                                  0.644    
+
+Slack (MET) :             0.652ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a2_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx2_reg[4]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.445ns  (logic 4.694ns (55.586%)  route 3.751ns (44.414%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.865ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.805     4.865    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X42Y38         FDCE                                         r  u_attention/u_softmax/a2_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y38         FDCE (Prop_fdce_C_Q)         0.518     5.383 r  u_attention/u_softmax/a2_reg[1]/Q
+                         net (fo=5, routed)           0.780     6.162    u_attention/u_softmax/a2[1]
+    SLICE_X38Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.286 r  u_attention/u_softmax/idx2[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.286    u_attention/u_softmax/idx2[3]_i_42_n_0
+    SLICE_X38Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     6.819 r  u_attention/u_softmax/idx2_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.819    u_attention/u_softmax/idx2_reg[3]_i_35_n_0
+    SLICE_X38Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.936 r  u_attention/u_softmax/idx2_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.936    u_attention/u_softmax/idx2_reg[3]_i_30_n_0
+    SLICE_X38Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.053 r  u_attention/u_softmax/idx2_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.053    u_attention/u_softmax/idx2_reg[3]_i_20_n_0
+    SLICE_X38Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.170 r  u_attention/u_softmax/idx2_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.170    u_attention/u_softmax/idx2_reg[3]_i_14_n_0
+    SLICE_X38Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.287 r  u_attention/u_softmax/idx2_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.287    u_attention/u_softmax/idx2_reg[6]_i_7_n_0
+    SLICE_X38Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.404 r  u_attention/u_softmax/idx2_reg[7]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.404    u_attention/u_softmax/idx2_reg[7]_i_20_n_0
+    SLICE_X38Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.521 r  u_attention/u_softmax/idx2_reg[7]_i_22/CO[3]
+                         net (fo=1, routed)           0.000     7.521    u_attention/u_softmax/idx2_reg[7]_i_22_n_0
+    SLICE_X38Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.638 r  u_attention/u_softmax/idx2_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.638    u_attention/u_softmax/idx2_reg[7]_i_23_n_0
+    SLICE_X38Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254     7.892 f  u_attention/u_softmax/idx2_reg[7]_i_21/CO[0]
+                         net (fo=34, routed)          1.023     8.915    u_attention/u_softmax/idx2_reg[7]_i_21_n_3
+    SLICE_X34Y39         LUT2 (Prop_lut2_I1_O)        0.367     9.282 r  u_attention/u_softmax/idx2[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.282    u_attention/u_softmax/idx2[3]_i_29_n_0
+    SLICE_X34Y39         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.795 r  u_attention/u_softmax/idx2_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.795    u_attention/u_softmax/idx2_reg[3]_i_15_n_0
+    SLICE_X34Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.912 r  u_attention/u_softmax/idx2_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.912    u_attention/u_softmax/idx2_reg[3]_i_8_n_0
+    SLICE_X34Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.029 r  u_attention/u_softmax/idx2_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.029    u_attention/u_softmax/idx2_reg[3]_i_3_n_0
+    SLICE_X34Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.146 r  u_attention/u_softmax/idx2_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.146    u_attention/u_softmax/idx2_reg[3]_i_2_n_0
+    SLICE_X34Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.263 r  u_attention/u_softmax/idx2_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.263    u_attention/u_softmax/idx2_reg[6]_i_2_n_0
+    SLICE_X34Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.380 r  u_attention/u_softmax/idx2_reg[7]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.380    u_attention/u_softmax/idx2_reg[7]_i_3_n_0
+    SLICE_X34Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.497 r  u_attention/u_softmax/idx2_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.497    u_attention/u_softmax/idx2_reg[7]_i_4_n_0
+    SLICE_X34Y46         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    10.812 f  u_attention/u_softmax/idx2_reg[7]_i_6/O[3]
+                         net (fo=1, routed)           0.821    11.633    u_attention/u_softmax/idx2_reg[7]_i_6_n_4
+    SLICE_X35Y45         LUT6 (Prop_lut6_I0_O)        0.307    11.940 f  u_attention/u_softmax/idx2[7]_i_5/O
+                         net (fo=1, routed)           0.413    12.353    u_attention/u_softmax/idx2[7]_i_5_n_0
+    SLICE_X35Y44         LUT6 (Prop_lut6_I5_O)        0.124    12.477 f  u_attention/u_softmax/idx2[7]_i_1/O
+                         net (fo=8, routed)           0.714    13.191    u_attention/u_softmax/idx2[7]_i_1_n_0
+    SLICE_X31Y43         LUT2 (Prop_lut2_I1_O)        0.118    13.309 r  u_attention/u_softmax/idx2[4]_i_1/O
+                         net (fo=1, routed)           0.000    13.309    u_attention/u_softmax/idx2[4]_i_1_n_0
+    SLICE_X31Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X31Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[4]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X31Y43         FDCE (Setup_fdce_C_D)        0.075    13.961    u_attention/u_softmax/idx2_reg[4]
+  -------------------------------------------------------------------
+                         required time                         13.961    
+                         arrival time                         -13.309    
+  -------------------------------------------------------------------
+                         slack                                  0.652    
+
+Slack (MET) :             0.671ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a2_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx2_reg[6]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.469ns  (logic 4.693ns (55.417%)  route 3.776ns (44.583%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.865ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.805     4.865    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X42Y38         FDCE                                         r  u_attention/u_softmax/a2_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y38         FDCE (Prop_fdce_C_Q)         0.518     5.383 r  u_attention/u_softmax/a2_reg[1]/Q
+                         net (fo=5, routed)           0.780     6.162    u_attention/u_softmax/a2[1]
+    SLICE_X38Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.286 r  u_attention/u_softmax/idx2[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.286    u_attention/u_softmax/idx2[3]_i_42_n_0
+    SLICE_X38Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     6.819 r  u_attention/u_softmax/idx2_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.819    u_attention/u_softmax/idx2_reg[3]_i_35_n_0
+    SLICE_X38Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.936 r  u_attention/u_softmax/idx2_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.936    u_attention/u_softmax/idx2_reg[3]_i_30_n_0
+    SLICE_X38Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.053 r  u_attention/u_softmax/idx2_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.053    u_attention/u_softmax/idx2_reg[3]_i_20_n_0
+    SLICE_X38Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.170 r  u_attention/u_softmax/idx2_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.170    u_attention/u_softmax/idx2_reg[3]_i_14_n_0
+    SLICE_X38Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.287 r  u_attention/u_softmax/idx2_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.287    u_attention/u_softmax/idx2_reg[6]_i_7_n_0
+    SLICE_X38Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.404 r  u_attention/u_softmax/idx2_reg[7]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.404    u_attention/u_softmax/idx2_reg[7]_i_20_n_0
+    SLICE_X38Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.521 r  u_attention/u_softmax/idx2_reg[7]_i_22/CO[3]
+                         net (fo=1, routed)           0.000     7.521    u_attention/u_softmax/idx2_reg[7]_i_22_n_0
+    SLICE_X38Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.638 r  u_attention/u_softmax/idx2_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.638    u_attention/u_softmax/idx2_reg[7]_i_23_n_0
+    SLICE_X38Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254     7.892 f  u_attention/u_softmax/idx2_reg[7]_i_21/CO[0]
+                         net (fo=34, routed)          1.023     8.915    u_attention/u_softmax/idx2_reg[7]_i_21_n_3
+    SLICE_X34Y39         LUT2 (Prop_lut2_I1_O)        0.367     9.282 r  u_attention/u_softmax/idx2[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.282    u_attention/u_softmax/idx2[3]_i_29_n_0
+    SLICE_X34Y39         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     9.795 r  u_attention/u_softmax/idx2_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.795    u_attention/u_softmax/idx2_reg[3]_i_15_n_0
+    SLICE_X34Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.912 r  u_attention/u_softmax/idx2_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.912    u_attention/u_softmax/idx2_reg[3]_i_8_n_0
+    SLICE_X34Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.029 r  u_attention/u_softmax/idx2_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.029    u_attention/u_softmax/idx2_reg[3]_i_3_n_0
+    SLICE_X34Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.146 r  u_attention/u_softmax/idx2_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.146    u_attention/u_softmax/idx2_reg[3]_i_2_n_0
+    SLICE_X34Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.263 r  u_attention/u_softmax/idx2_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.263    u_attention/u_softmax/idx2_reg[6]_i_2_n_0
+    SLICE_X34Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.380 r  u_attention/u_softmax/idx2_reg[7]_i_3/CO[3]
+                         net (fo=1, routed)           0.000    10.380    u_attention/u_softmax/idx2_reg[7]_i_3_n_0
+    SLICE_X34Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.497 r  u_attention/u_softmax/idx2_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.497    u_attention/u_softmax/idx2_reg[7]_i_4_n_0
+    SLICE_X34Y46         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    10.812 f  u_attention/u_softmax/idx2_reg[7]_i_6/O[3]
+                         net (fo=1, routed)           0.821    11.633    u_attention/u_softmax/idx2_reg[7]_i_6_n_4
+    SLICE_X35Y45         LUT6 (Prop_lut6_I0_O)        0.307    11.940 f  u_attention/u_softmax/idx2[7]_i_5/O
+                         net (fo=1, routed)           0.413    12.353    u_attention/u_softmax/idx2[7]_i_5_n_0
+    SLICE_X35Y44         LUT6 (Prop_lut6_I5_O)        0.124    12.477 f  u_attention/u_softmax/idx2[7]_i_1/O
+                         net (fo=8, routed)           0.739    13.216    u_attention/u_softmax/idx2[7]_i_1_n_0
+    SLICE_X30Y43         LUT2 (Prop_lut2_I1_O)        0.117    13.333 r  u_attention/u_softmax/idx2[6]_i_1/O
+                         net (fo=1, routed)           0.000    13.333    u_attention/u_softmax/idx2[6]_i_1_n_0
+    SLICE_X30Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X30Y43         FDCE                                         r  u_attention/u_softmax/idx2_reg[6]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X30Y43         FDCE (Setup_fdce_C_D)        0.118    14.004    u_attention/u_softmax/idx2_reg[6]
+  -------------------------------------------------------------------
+                         required time                         14.004    
+                         arrival time                         -13.333    
+  -------------------------------------------------------------------
+                         slack                                  0.671    
+
+Slack (MET) :             0.691ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a1_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx1_reg[6]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.412ns  (logic 4.712ns (56.017%)  route 3.700ns (43.983%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.859ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.799     4.859    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X50Y37         FDCE                                         r  u_attention/u_softmax/a1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y37         FDCE (Prop_fdce_C_Q)         0.518     5.377 r  u_attention/u_softmax/a1_reg[1]/Q
+                         net (fo=5, routed)           0.742     6.119    u_attention/u_softmax/a1[1]
+    SLICE_X43Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.243 r  u_attention/u_softmax/idx1[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.243    u_attention/u_softmax/idx1[3]_i_42_n_0
+    SLICE_X43Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.793 r  u_attention/u_softmax/idx1_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.793    u_attention/u_softmax/idx1_reg[3]_i_35_n_0
+    SLICE_X43Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.907 r  u_attention/u_softmax/idx1_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.907    u_attention/u_softmax/idx1_reg[3]_i_30_n_0
+    SLICE_X43Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.021 r  u_attention/u_softmax/idx1_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.021    u_attention/u_softmax/idx1_reg[3]_i_20_n_0
+    SLICE_X43Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.135 r  u_attention/u_softmax/idx1_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.135    u_attention/u_softmax/idx1_reg[3]_i_14_n_0
+    SLICE_X43Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.249 r  u_attention/u_softmax/idx1_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.249    u_attention/u_softmax/idx1_reg[6]_i_7_n_0
+    SLICE_X43Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.363 r  u_attention/u_softmax/idx1_reg[7]_i_21/CO[3]
+                         net (fo=1, routed)           0.000     7.363    u_attention/u_softmax/idx1_reg[7]_i_21_n_0
+    SLICE_X43Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.477 r  u_attention/u_softmax/idx1_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.477    u_attention/u_softmax/idx1_reg[7]_i_23_n_0
+    SLICE_X43Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.591 r  u_attention/u_softmax/idx1_reg[7]_i_24/CO[3]
+                         net (fo=1, routed)           0.000     7.591    u_attention/u_softmax/idx1_reg[7]_i_24_n_0
+    SLICE_X43Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.862 f  u_attention/u_softmax/idx1_reg[7]_i_22/CO[0]
+                         net (fo=34, routed)          0.869     8.731    u_attention/u_softmax/idx1_reg[7]_i_22_n_3
+    SLICE_X44Y41         LUT2 (Prop_lut2_I1_O)        0.373     9.104 r  u_attention/u_softmax/idx1[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.104    u_attention/u_softmax/idx1[3]_i_29_n_0
+    SLICE_X44Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.636 r  u_attention/u_softmax/idx1_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.636    u_attention/u_softmax/idx1_reg[3]_i_15_n_0
+    SLICE_X44Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.750 r  u_attention/u_softmax/idx1_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.750    u_attention/u_softmax/idx1_reg[3]_i_8_n_0
+    SLICE_X44Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.864 r  u_attention/u_softmax/idx1_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     9.864    u_attention/u_softmax/idx1_reg[3]_i_3_n_0
+    SLICE_X44Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.978 r  u_attention/u_softmax/idx1_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.978    u_attention/u_softmax/idx1_reg[3]_i_2_n_0
+    SLICE_X44Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.092 r  u_attention/u_softmax/idx1_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.092    u_attention/u_softmax/idx1_reg[6]_i_2_n_0
+    SLICE_X44Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.206 r  u_attention/u_softmax/idx1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.206    u_attention/u_softmax/idx1_reg[7]_i_4_n_0
+    SLICE_X44Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.320 r  u_attention/u_softmax/idx1_reg[7]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    10.320    u_attention/u_softmax/idx1_reg[7]_i_5_n_0
+    SLICE_X44Y48         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.633 f  u_attention/u_softmax/idx1_reg[7]_i_7/O[3]
+                         net (fo=1, routed)           0.958    11.591    u_attention/u_softmax/get_index3[31]
+    SLICE_X42Y47         LUT6 (Prop_lut6_I0_O)        0.306    11.897 f  u_attention/u_softmax/idx1[7]_i_6/O
+                         net (fo=1, routed)           0.350    12.247    u_attention/u_softmax/idx1[7]_i_6_n_0
+    SLICE_X42Y47         LUT6 (Prop_lut6_I5_O)        0.124    12.371 f  u_attention/u_softmax/idx1[7]_i_2/O
+                         net (fo=8, routed)           0.780    13.151    u_attention/u_softmax/get_index_return[7]
+    SLICE_X33Y45         LUT2 (Prop_lut2_I1_O)        0.119    13.270 r  u_attention/u_softmax/idx1[6]_i_1/O
+                         net (fo=1, routed)           0.000    13.270    u_attention/u_softmax/get_index_return[6]
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[6]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X33Y45         FDCE (Setup_fdce_C_D)        0.075    13.961    u_attention/u_softmax/idx1_reg[6]
+  -------------------------------------------------------------------
+                         required time                         13.961    
+                         arrival time                         -13.270    
+  -------------------------------------------------------------------
+                         slack                                  0.691    
+
+Slack (MET) :             0.696ns  (required time - arrival time)
+  Source:                 u_attention/u_softmax/a1_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            u_attention/u_softmax/idx1_reg[4]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (sys_clk rise@9.091ns - sys_clk rise@0.000ns)
+  Data Path Delay:        8.407ns  (logic 4.711ns (56.038%)  route 3.696ns (43.962%))
+  Logic Levels:           22  (CARRY4=17 LUT2=3 LUT6=2)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.499ns = ( 13.590 - 9.091 ) 
+    Source Clock Delay      (SCD):    4.859ns
+    Clock Pessimism Removal (CPR):    0.331ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.799     4.859    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X50Y37         FDCE                                         r  u_attention/u_softmax/a1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y37         FDCE (Prop_fdce_C_Q)         0.518     5.377 r  u_attention/u_softmax/a1_reg[1]/Q
+                         net (fo=5, routed)           0.742     6.119    u_attention/u_softmax/a1[1]
+    SLICE_X43Y39         LUT2 (Prop_lut2_I0_O)        0.124     6.243 r  u_attention/u_softmax/idx1[3]_i_42/O
+                         net (fo=1, routed)           0.000     6.243    u_attention/u_softmax/idx1[3]_i_42_n_0
+    SLICE_X43Y39         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     6.793 r  u_attention/u_softmax/idx1_reg[3]_i_35/CO[3]
+                         net (fo=1, routed)           0.000     6.793    u_attention/u_softmax/idx1_reg[3]_i_35_n_0
+    SLICE_X43Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.907 r  u_attention/u_softmax/idx1_reg[3]_i_30/CO[3]
+                         net (fo=1, routed)           0.000     6.907    u_attention/u_softmax/idx1_reg[3]_i_30_n_0
+    SLICE_X43Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.021 r  u_attention/u_softmax/idx1_reg[3]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     7.021    u_attention/u_softmax/idx1_reg[3]_i_20_n_0
+    SLICE_X43Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.135 r  u_attention/u_softmax/idx1_reg[3]_i_14/CO[3]
+                         net (fo=1, routed)           0.000     7.135    u_attention/u_softmax/idx1_reg[3]_i_14_n_0
+    SLICE_X43Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.249 r  u_attention/u_softmax/idx1_reg[6]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     7.249    u_attention/u_softmax/idx1_reg[6]_i_7_n_0
+    SLICE_X43Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.363 r  u_attention/u_softmax/idx1_reg[7]_i_21/CO[3]
+                         net (fo=1, routed)           0.000     7.363    u_attention/u_softmax/idx1_reg[7]_i_21_n_0
+    SLICE_X43Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.477 r  u_attention/u_softmax/idx1_reg[7]_i_23/CO[3]
+                         net (fo=1, routed)           0.000     7.477    u_attention/u_softmax/idx1_reg[7]_i_23_n_0
+    SLICE_X43Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     7.591 r  u_attention/u_softmax/idx1_reg[7]_i_24/CO[3]
+                         net (fo=1, routed)           0.000     7.591    u_attention/u_softmax/idx1_reg[7]_i_24_n_0
+    SLICE_X43Y47         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     7.862 f  u_attention/u_softmax/idx1_reg[7]_i_22/CO[0]
+                         net (fo=34, routed)          0.869     8.731    u_attention/u_softmax/idx1_reg[7]_i_22_n_3
+    SLICE_X44Y41         LUT2 (Prop_lut2_I1_O)        0.373     9.104 r  u_attention/u_softmax/idx1[3]_i_29/O
+                         net (fo=1, routed)           0.000     9.104    u_attention/u_softmax/idx1[3]_i_29_n_0
+    SLICE_X44Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.636 r  u_attention/u_softmax/idx1_reg[3]_i_15/CO[3]
+                         net (fo=1, routed)           0.000     9.636    u_attention/u_softmax/idx1_reg[3]_i_15_n_0
+    SLICE_X44Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.750 r  u_attention/u_softmax/idx1_reg[3]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     9.750    u_attention/u_softmax/idx1_reg[3]_i_8_n_0
+    SLICE_X44Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.864 r  u_attention/u_softmax/idx1_reg[3]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     9.864    u_attention/u_softmax/idx1_reg[3]_i_3_n_0
+    SLICE_X44Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.978 r  u_attention/u_softmax/idx1_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.978    u_attention/u_softmax/idx1_reg[3]_i_2_n_0
+    SLICE_X44Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.092 r  u_attention/u_softmax/idx1_reg[6]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.092    u_attention/u_softmax/idx1_reg[6]_i_2_n_0
+    SLICE_X44Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.206 r  u_attention/u_softmax/idx1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    10.206    u_attention/u_softmax/idx1_reg[7]_i_4_n_0
+    SLICE_X44Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.320 r  u_attention/u_softmax/idx1_reg[7]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    10.320    u_attention/u_softmax/idx1_reg[7]_i_5_n_0
+    SLICE_X44Y48         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.633 f  u_attention/u_softmax/idx1_reg[7]_i_7/O[3]
+                         net (fo=1, routed)           0.958    11.591    u_attention/u_softmax/get_index3[31]
+    SLICE_X42Y47         LUT6 (Prop_lut6_I0_O)        0.306    11.897 f  u_attention/u_softmax/idx1[7]_i_6/O
+                         net (fo=1, routed)           0.350    12.247    u_attention/u_softmax/idx1[7]_i_6_n_0
+    SLICE_X42Y47         LUT6 (Prop_lut6_I5_O)        0.124    12.371 f  u_attention/u_softmax/idx1[7]_i_2/O
+                         net (fo=8, routed)           0.776    13.147    u_attention/u_softmax/get_index_return[7]
+    SLICE_X33Y45         LUT2 (Prop_lut2_I1_O)        0.118    13.265 r  u_attention/u_softmax/idx1[4]_i_1/O
+                         net (fo=1, routed)           0.000    13.265    u_attention/u_softmax/get_index_return[4]
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    9.091     9.091 r  
+    N15                                               0.000     9.091 r  clk (IN)
+                         net (fo=0)                   0.000     9.091    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814     9.905 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    11.816    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    11.907 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4380, routed)        1.683    13.590    u_attention/u_softmax/clk_IBUF_BUFG
+    SLICE_X33Y45         FDCE                                         r  u_attention/u_softmax/idx1_reg[4]/C
+                         clock pessimism              0.331    13.922    
+                         clock uncertainty           -0.035    13.886    
+    SLICE_X33Y45         FDCE (Setup_fdce_C_D)        0.075    13.961    u_attention/u_softmax/idx1_reg[4]
+  -------------------------------------------------------------------
+                         required time                         13.961    
+                         arrival time                         -13.265    
+  -------------------------------------------------------------------
+                         slack                                  0.696    
+
+
+
+

@@ -1,0 +1,637 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Tue Nov 24 17:18:11 2026
+| Host         : SAIRUTHVIK running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -file C:/Users/sairu/OneDrive/Desktop/Att_Acc/architectures/parallel_mac4/results/impl_critical_paths_100MHz.rpt
+| Design       : attention_fpga_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.680ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[20]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.463ns  (logic 4.698ns (49.644%)  route 4.765ns (50.356%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[20])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[20]
+                         net (fo=1, routed)           1.085    14.007    u_attention/u_value/acc_next__0[20]
+    SLICE_X12Y49         LUT2 (Prop_lut2_I1_O)        0.153    14.160 r  u_attention/u_value/acc[20]_i_1/O
+                         net (fo=1, routed)           0.000    14.160    u_attention/u_value/p_1_in[20]
+    SLICE_X12Y49         FDCE                                         r  u_attention/u_value/acc_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y49         FDCE                                         r  u_attention/u_value/acc_reg[20]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y49         FDCE (Setup_fdce_C_D)        0.118    14.840    u_attention/u_value/acc_reg[20]
+  -------------------------------------------------------------------
+                         required time                         14.840    
+                         arrival time                         -14.160    
+  -------------------------------------------------------------------
+                         slack                                  0.680    
+
+Slack (MET) :             0.736ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[8]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.407ns  (logic 4.695ns (49.907%)  route 4.712ns (50.093%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[8])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[8]
+                         net (fo=1, routed)           1.032    13.954    u_attention/u_value/acc_next__0[8]
+    SLICE_X12Y47         LUT2 (Prop_lut2_I1_O)        0.150    14.104 r  u_attention/u_value/acc[8]_i_1/O
+                         net (fo=1, routed)           0.000    14.104    u_attention/u_value/p_1_in[8]
+    SLICE_X12Y47         FDCE                                         r  u_attention/u_value/acc_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y47         FDCE                                         r  u_attention/u_value/acc_reg[8]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y47         FDCE (Setup_fdce_C_D)        0.118    14.840    u_attention/u_value/acc_reg[8]
+  -------------------------------------------------------------------
+                         required time                         14.840    
+                         arrival time                         -14.104    
+  -------------------------------------------------------------------
+                         slack                                  0.736    
+
+Slack (MET) :             0.744ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[18]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.399ns  (logic 4.697ns (49.974%)  route 4.702ns (50.026%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[18])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[18]
+                         net (fo=1, routed)           1.022    13.943    u_attention/u_value/acc_next__0[18]
+    SLICE_X12Y49         LUT2 (Prop_lut2_I1_O)        0.152    14.095 r  u_attention/u_value/acc[18]_i_1/O
+                         net (fo=1, routed)           0.000    14.095    u_attention/u_value/p_1_in[18]
+    SLICE_X12Y49         FDCE                                         r  u_attention/u_value/acc_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y49         FDCE                                         r  u_attention/u_value/acc_reg[18]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y49         FDCE (Setup_fdce_C_D)        0.118    14.840    u_attention/u_value/acc_reg[18]
+  -------------------------------------------------------------------
+                         required time                         14.840    
+                         arrival time                         -14.095    
+  -------------------------------------------------------------------
+                         slack                                  0.744    
+
+Slack (MET) :             0.745ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[22]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.398ns  (logic 4.697ns (49.981%)  route 4.701ns (50.019%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.060ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.505ns = ( 14.505 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[22])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[22]
+                         net (fo=1, routed)           1.020    13.942    u_attention/u_value/acc_next__0[22]
+    SLICE_X12Y45         LUT2 (Prop_lut2_I1_O)        0.152    14.094 r  u_attention/u_value/acc[22]_i_1/O
+                         net (fo=1, routed)           0.000    14.094    u_attention/u_value/p_1_in[22]
+    SLICE_X12Y45         FDCE                                         r  u_attention/u_value/acc_reg[22]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.689    14.505    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y45         FDCE                                         r  u_attention/u_value/acc_reg[22]/C
+                         clock pessimism              0.251    14.756    
+                         clock uncertainty           -0.035    14.721    
+    SLICE_X12Y45         FDCE (Setup_fdce_C_D)        0.118    14.839    u_attention/u_value/acc_reg[22]
+  -------------------------------------------------------------------
+                         required time                         14.839    
+                         arrival time                         -14.094    
+  -------------------------------------------------------------------
+                         slack                                  0.745    
+
+Slack (MET) :             0.755ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[24]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.387ns  (logic 4.693ns (49.992%)  route 4.694ns (50.008%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.060ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.505ns = ( 14.505 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[24])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[24]
+                         net (fo=1, routed)           1.014    13.936    u_attention/u_value/acc_next__0[24]
+    SLICE_X12Y46         LUT2 (Prop_lut2_I1_O)        0.148    14.084 r  u_attention/u_value/acc[24]_i_1/O
+                         net (fo=1, routed)           0.000    14.084    u_attention/u_value/p_1_in[24]
+    SLICE_X12Y46         FDCE                                         r  u_attention/u_value/acc_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.689    14.505    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y46         FDCE                                         r  u_attention/u_value/acc_reg[24]/C
+                         clock pessimism              0.251    14.756    
+                         clock uncertainty           -0.035    14.721    
+    SLICE_X12Y46         FDCE (Setup_fdce_C_D)        0.118    14.839    u_attention/u_value/acc_reg[24]
+  -------------------------------------------------------------------
+                         required time                         14.839    
+                         arrival time                         -14.084    
+  -------------------------------------------------------------------
+                         slack                                  0.755    
+
+Slack (MET) :             0.762ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[14]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.381ns  (logic 4.697ns (50.069%)  route 4.684ns (49.931%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[14])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[14]
+                         net (fo=1, routed)           1.004    13.926    u_attention/u_value/acc_next__0[14]
+    SLICE_X12Y48         LUT2 (Prop_lut2_I1_O)        0.152    14.078 r  u_attention/u_value/acc[14]_i_1/O
+                         net (fo=1, routed)           0.000    14.078    u_attention/u_value/p_1_in[14]
+    SLICE_X12Y48         FDCE                                         r  u_attention/u_value/acc_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y48         FDCE                                         r  u_attention/u_value/acc_reg[14]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y48         FDCE (Setup_fdce_C_D)        0.118    14.840    u_attention/u_value/acc_reg[14]
+  -------------------------------------------------------------------
+                         required time                         14.840    
+                         arrival time                         -14.078    
+  -------------------------------------------------------------------
+                         slack                                  0.762    
+
+Slack (MET) :             0.778ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[26]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.364ns  (logic 4.695ns (50.137%)  route 4.669ns (49.863%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.060ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.505ns = ( 14.505 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[26])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[26]
+                         net (fo=1, routed)           0.989    13.911    u_attention/u_value/acc_next__0[26]
+    SLICE_X12Y46         LUT2 (Prop_lut2_I1_O)        0.150    14.061 r  u_attention/u_value/acc[26]_i_1/O
+                         net (fo=1, routed)           0.000    14.061    u_attention/u_value/p_1_in[26]
+    SLICE_X12Y46         FDCE                                         r  u_attention/u_value/acc_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.689    14.505    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y46         FDCE                                         r  u_attention/u_value/acc_reg[26]/C
+                         clock pessimism              0.251    14.756    
+                         clock uncertainty           -0.035    14.721    
+    SLICE_X12Y46         FDCE (Setup_fdce_C_D)        0.118    14.839    u_attention/u_value/acc_reg[26]
+  -------------------------------------------------------------------
+                         required time                         14.839    
+                         arrival time                         -14.061    
+  -------------------------------------------------------------------
+                         slack                                  0.778    
+
+Slack (MET) :             0.822ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[12]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.321ns  (logic 4.695ns (50.368%)  route 4.626ns (49.632%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[12])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[12]
+                         net (fo=1, routed)           0.946    13.868    u_attention/u_value/acc_next__0[12]
+    SLICE_X12Y48         LUT2 (Prop_lut2_I1_O)        0.150    14.018 r  u_attention/u_value/acc[12]_i_1/O
+                         net (fo=1, routed)           0.000    14.018    u_attention/u_value/p_1_in[12]
+    SLICE_X12Y48         FDCE                                         r  u_attention/u_value/acc_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y48         FDCE                                         r  u_attention/u_value/acc_reg[12]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y48         FDCE (Setup_fdce_C_D)        0.118    14.840    u_attention/u_value/acc_reg[12]
+  -------------------------------------------------------------------
+                         required time                         14.840    
+                         arrival time                         -14.018    
+  -------------------------------------------------------------------
+                         slack                                  0.822    
+
+Slack (MET) :             0.822ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[16]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.321ns  (logic 4.695ns (50.368%)  route 4.626ns (49.632%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[16])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[16]
+                         net (fo=1, routed)           0.946    13.868    u_attention/u_value/acc_next__0[16]
+    SLICE_X12Y49         LUT2 (Prop_lut2_I1_O)        0.150    14.018 r  u_attention/u_value/acc[16]_i_1/O
+                         net (fo=1, routed)           0.000    14.018    u_attention/u_value/p_1_in[16]
+    SLICE_X12Y49         FDCE                                         r  u_attention/u_value/acc_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y49         FDCE                                         r  u_attention/u_value/acc_reg[16]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y49         FDCE (Setup_fdce_C_D)        0.118    14.840    u_attention/u_value/acc_reg[16]
+  -------------------------------------------------------------------
+                         required time                         14.840    
+                         arrival time                         -14.018    
+  -------------------------------------------------------------------
+                         slack                                  0.822    
+
+Slack (MET) :             0.835ns  (required time - arrival time)
+  Source:                 u_attention/u_value/k_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_attention/u_value/acc_reg[7]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.269ns  (logic 4.669ns (50.370%)  route 4.600ns (49.630%))
+  Logic Levels:           4  (DSP48E1=1 LUT2=1 LUT6=2)
+  Clock Path Skew:        0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.506ns = ( 14.506 - 10.000 ) 
+    Source Clock Delay      (SCD):    4.697ns
+    Clock Pessimism Removal (CPR):    0.251ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.948     0.948 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           2.016     2.963    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.059 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.637     4.697    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X31Y60         FDCE                                         r  u_attention/u_value/k_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y60         FDCE (Prop_fdce_C_Q)         0.456     5.153 r  u_attention/u_value/k_reg[0]/Q
+                         net (fo=88, routed)          1.350     6.502    u_attention/u_value/p_signed2[0]
+    SLICE_X36Y67         LUT6 (Prop_lut6_I3_O)        0.124     6.626 r  u_attention/u_value/acc_next_i_106/O
+                         net (fo=1, routed)           0.706     7.332    u_attention/u_value/acc_next_i_106_n_0
+    SLICE_X35Y66         LUT6 (Prop_lut6_I0_O)        0.124     7.456 r  u_attention/u_value/acc_next_i_25/O
+                         net (fo=1, routed)           1.624     9.081    u_attention/u_value/acc_next_i_25_n_0
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_A[0]_P[7])
+                                                      3.841    12.922 r  u_attention/u_value/acc_next/P[7]
+                         net (fo=1, routed)           0.920    13.842    u_attention/u_value/acc_next__0[7]
+    SLICE_X12Y47         LUT2 (Prop_lut2_I1_O)        0.124    13.966 r  u_attention/u_value/acc[7]_i_1/O
+                         net (fo=1, routed)           0.000    13.966    u_attention/u_value/p_1_in[7]
+    SLICE_X12Y47         FDCE                                         r  u_attention/u_value/acc_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+    N15                                               0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+    N15                  IBUF (Prop_ibuf_I_O)         0.814    10.814 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.911    12.725    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    12.816 r  clk_IBUF_BUFG_inst/O
+                         net (fo=4634, routed)        1.690    14.506    u_attention/u_value/clk_IBUF_BUFG
+    SLICE_X12Y47         FDCE                                         r  u_attention/u_value/acc_reg[7]/C
+                         clock pessimism              0.251    14.757    
+                         clock uncertainty           -0.035    14.722    
+    SLICE_X12Y47         FDCE (Setup_fdce_C_D)        0.079    14.801    u_attention/u_value/acc_reg[7]
+  -------------------------------------------------------------------
+                         required time                         14.801    
+                         arrival time                         -13.966    
+  -------------------------------------------------------------------
+                         slack                                  0.835    
+
+
+
+

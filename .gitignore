@@ -1,0 +1,45 @@
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+
+# Simulation binaries and waveforms
+*.vvp
+*.vcd
+*.wdb
+*.fst
+*.saif
+*.vpd
+
+# Vivado generated files
+*.jou
+*.log
+*.dcp
+*.bit
+*.ltx
+*.runs/
+*.cache/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+.Xil/
+xsim.dir/
+
+# Model weights
+*.safetensors
+*.pt
+*.pth
+
+# Temporary files
+*.tmp
+*.bak
+*.zip
+Thumbs.db
+.DS_Store
+

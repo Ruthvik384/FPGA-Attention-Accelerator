@@ -1,0 +1,348 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date             : Wed Nov 25 20:33:53 2026
+| Host             : SAIRUTHVIK running 64-bit major release  (build 9200)
+| Command          : report_power -advisory -file C:/Users/sairu/OneDrive/Desktop/Att_Acc/architectures/parallel_mac8/results/power_advisory_100MHz.rpt
+| Design           : attention_fpga_top
+| Device           : xc7a100tcsg324-1
+| Design State     : synthesized
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+4. Advisory
+
+1. Summary
+----------
+
++--------------------------+----------------------------------------------------------------------------------------------------------+
+| Total On-Chip Power (W)  | 0.110                                                                                                    |
+| Design Power Budget (W)  | Unspecified*                                                                                             |
+| Power Budget Margin (W)  | NA                                                                                                       |
+| Dynamic (W)              | 0.019                                                                                                    |
+| Device Static (W)        | 0.091                                                                                                    |
+| Effective TJA (C/W)      | 4.6                                                                                                      |
+| Max Ambient (C)          | 84.5                                                                                                     |
+| Junction Temperature (C) | 25.5                                                                                                     |
+| Confidence Level         | High                                                                                                     |
+| Setting File             | ---                                                                                                      |
+| Simulation Activity File | C:/Users/sairu/OneDrive/Desktop/Att_Acc/architectures/parallel_mac8/results/attention_mac8_activity.saif |
+| Design Nets Matched      | 35%   (3651/10460)                                                                                       |
++--------------------------+----------------------------------------------------------------------------------------------------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++----------------+-----------+----------+-----------+-----------------+
+| On-Chip        | Power (W) | Used     | Available | Utilization (%) |
++----------------+-----------+----------+-----------+-----------------+
+| Clocks         |     0.016 |        3 |       --- |             --- |
+| Slice Logic    |     0.002 |     8950 |       --- |             --- |
+|   LUT as Logic |     0.002 |     3658 |     63400 |            5.77 |
+|   CARRY4       |    <0.001 |      179 |     15850 |            1.13 |
+|   Register     |    <0.001 |     4330 |    126800 |            3.41 |
+|   F7/F8 Muxes  |    <0.001 |      289 |     63400 |            0.46 |
+|   Others       |     0.000 |       16 |       --- |             --- |
+| Signals        |    <0.001 |     8117 |       --- |             --- |
+| DSPs           |    <0.001 |       13 |       240 |            5.42 |
+| I/O            |    <0.001 |       35 |       210 |           16.67 |
+| Static Power   |     0.091 |          |           |                 |
+| Total          |     0.110 |          |           |                 |
++----------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint    |       1.000 |     0.034 |       0.019 |      0.015 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.018 |       0.000 |      0.018 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
+| Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+-----------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                      |
++-----------------------------+------------+------------------------------------------------+-----------------------------------------------------------------------------+
+| Design implementation state | Low        | Design is synthesized                          | Accuracy of the tool is not optimal until design is fully placed and routed |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                             |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                             |
+| Internal nodes activity     | High       | User specified more than 25% of internal nodes |                                                                             |
+| Device models               | High       | Device models are Production                   |                                                                             |
+|                             |            |                                                |                                                                             |
+| Overall confidence level    | High       |                                                |                                                                             |
++-----------------------------+------------+------------------------------------------------+-----------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 4.6                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 4.6                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++---------+--------+-----------------+
+| Clock   | Domain | Constraint (ns) |
++---------+--------+-----------------+
+| sys_clk | clk    |            10.0 |
++---------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++--------------------+-----------+
+| Name               | Power (W) |
++--------------------+-----------+
+| attention_fpga_top |     0.019 |
+|   u_attention      |     0.010 |
+|     u_matrix       |     0.001 |
+|     u_softmax      |     0.003 |
+|     u_value        |     0.003 |
++--------------------+-----------+
+
+
+4. Advisory
+-----------
+
++------------------+----------------------------------+--------+--------------+-------------+--------------------+-----------------+------------------------------------------------------------+
+| Confidence Level | Status                           | Fanout | Signal Type  | Polarity    | Static Probability | Toggle Rate (%) | Net                                                        |
++------------------+----------------------------------+--------+--------------+-------------+--------------------+-----------------+------------------------------------------------------------+
+| Low              | Excessive Set/Reset/Preset/Clear |   4294 | Clear/Preset | Active High |               0.99 |             0.2 | u_attention/u_value/rst_n                                  |
+| Low              |                                  |    768 |              | Active High |               0.00 |             0.3 | core_start_i_1_n_0                                         |
+| Low              |                                  |    512 |              | Active High |               0.00 |             0.0 | u_attention/E[0]                                           |
+| Low              |                                  |    128 |              | Active High |               0.01 |             1.0 | u_attention/u_softmax/a0                                   |
+| Low              |                                  |     68 |              | Active High |               0.00 |             0.1 | u_attention/u_softmax/E[0]                                 |
+| Low              |                                  |     68 |              | Active High |               0.00 |             0.1 | u_attention/u_softmax/E[1]                                 |
+| Low              |                                  |     68 |              | Active High |               0.00 |             0.1 | u_attention/u_softmax/E[2]                                 |
+| Low              |                                  |     68 |              | Active High |               0.00 |             0.1 | u_attention/u_softmax/E[3]                                 |
+| Low              |                                  |     68 |              | Active High |               0.00 |             0.3 | u_attention/u_softmax/e0                                   |
+| Low              |                                  |     68 |              | Active High |               0.00 |             0.3 | u_attention/u_softmax/p0[16]_i_1_n_0                       |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[0]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[10]                                |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[11]                                |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[12]                                |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[13]                                |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[14]                                |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[15]                                |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[1]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[2]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[3]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[4]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[5]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[6]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[7]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[8]                                 |
+| Low              |                                  |     32 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/E[9]                                 |
+| Low              |                                  |     32 |              | Active High |               0.03 |             5.6 | u_attention/u_scaling/valid_stage2                         |
+| Low              |                                  |     32 |              | Active High |               0.02 |             2.2 | u_attention/u_softmax/idx0                                 |
+| Low              |                                  |     32 |              | Active High |               0.01 |             0.9 | u_attention/u_value/acc[31]_i_1_n_0                        |
+| Low              |                                  |     23 |              | Active High |               0.00 |             0.1 | u_attention/u_scaling/scale_index                          |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[0]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[10]                        |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[11]                        |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[12]                        |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[13]                        |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[14]                        |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[1]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[2]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[3]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[4]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[5]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[6]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[7]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[8]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/E[9]                         |
+| Low              |                                  |     19 |              | Active High |               0.00 |             0.3 | u_attention/u_matrix/dot_inst/recv_count_reg[0]            |
+| Low              |                                  |     19 |              | Active High |               0.03 |             0.4 | u_attention/u_matrix/dot_inst/valid3                       |
+| Low              |                                  |     17 |              | Active High |               0.03 |             5.6 | u_attention/u_scaling/product_reg0__0                      |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[111]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[127]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[143]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[159]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[15]_i_1_n_0                          |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[175]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[191]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[207]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[223]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[239]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[255]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[271]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[287]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[303]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[319]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[31]_i_1_n_0                          |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[335]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[351]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[367]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[383]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[399]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[415]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[431]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[447]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[463]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[479]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[47]_i_1_n_0                          |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[495]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.3 | u_attention/u_value/O[511]_i_1_n_0                         |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[63]_i_1_n_0                          |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[79]_i_1_n_0                          |
+| Low              |                                  |     16 |              | Active High |               0.00 |             0.4 | u_attention/u_value/O[95]_i_1_n_0                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[103]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[111]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[119]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | K_reg[127]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[135]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[143]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[151]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[159]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[15]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[167]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[175]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[183]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | K_reg[191]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[199]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[207]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[215]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | K_reg[223]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[231]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | K_reg[239]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[23]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | K_reg[247]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.3 | K_reg[255]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[31]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[39]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[47]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[55]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[63]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[71]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[79]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[7]_i_1_n_0                                           |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[87]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | K_reg[95]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[103]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[111]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[119]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.01 |             1.8 | V_reg[127]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | V_reg[135]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[143]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[151]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[159]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | V_reg[15]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[167]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[175]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[183]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.01 |             1.8 | V_reg[191]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[199]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[207]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[215]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.01 |             1.8 | V_reg[223]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[231]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.01 |             1.8 | V_reg[239]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | V_reg[23]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.01 |             1.8 | V_reg[247]_i_1_n_0                                         |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[31]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | V_reg[39]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[47]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[55]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[63]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | V_reg[71]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[79]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | V_reg[7]_i_1_n_0                                           |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | V_reg[87]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.4 | V_reg[95]_i_1_n_0                                          |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[103]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[111]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[119]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.6 | p_0_in[127]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[135]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[143]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[151]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[159]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[15]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[167]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[175]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[183]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.6 | p_0_in[191]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[199]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[207]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[215]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.6 | p_0_in[223]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[231]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.6 | p_0_in[239]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[23]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.6 | p_0_in[247]                                                |
+| Low              |                                  |      8 |              | Active High |               0.01 |             2.6 | p_0_in[255]                                                |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[31]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[39]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[47]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[55]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[63]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[71]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[79]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[7]                                                  |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.0 | p_0_in[87]                                                 |
+| Low              |                                  |      8 |              | Active High |               0.00 |             0.1 | p_0_in[95]                                                 |
+| Low              |                                  |      7 |              | Active High |               0.00 |             0.4 | u_attention/u_matrix/dot_inst/result_valid_reg_rep__0_0[0] |
+| Medium           |                                  |    144 |              | Active High |               0.12 |             1.7 | u_attention/u_softmax/rem0[18]_i_1_n_0                     |
+| Medium           |                                  |     32 |              | Active High |               0.11 |             4.0 | u_attention/u_softmax/maximum                              |
+| Medium           |                                  |     19 |              | Active High |               0.11 |             2.0 | u_attention/u_softmax/denominator                          |
+| Medium           |                                  |      9 |              | Active High |               0.65 |             0.3 | u_attention/u_value/state                                  |
+| Medium           |                                  |      8 |              | Active High |               0.04 |             8.5 | V_reg[255]_i_1_n_0                                         |
+| Medium           |                                  |      7 |              | Active High |               0.51 |             4.4 | u_attention/u_matrix/send_col                              |
+| Medium           |                                  |      5 |              | Active High |               0.12 |             1.7 | u_attention/u_softmax/div_count[4]_i_1_n_0                 |
++------------------+----------------------------------+--------+--------------+-------------+--------------------+-----------------+------------------------------------------------------------+
+* High:  No action required.  Calculated activity values are consistent with signal type and polarity.
+** Medium:  Switching activity should be reviewed and corrected if necessary.  Calculated activity values may be inconsistent with signal type and polarity which can result in inaccurate power analysis.
+*** Low: Switching activity must be reviewed and corrected to prevent incorrect power analysis. Calculated activity values are inappropriate for the signal type and polarity.
+
+

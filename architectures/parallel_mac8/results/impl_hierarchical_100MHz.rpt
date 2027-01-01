@@ -1,0 +1,43 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Wed Nov 25 19:13:31 2026
+| Host         : SAIRUTHVIK running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 5 -file C:/Users/sairu/OneDrive/Desktop/Att_Acc/architectures/parallel_mac8/results/impl_hierarchical_100MHz.rpt
+| Design       : attention_fpga_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|        Instance        |           Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| attention_fpga_top     |                      (top) |       3616 |       3616 |       0 |    0 | 4330 |      0 |      0 |         13 |
+|   (attention_fpga_top) |                      (top) |        490 |        490 |       0 |    0 | 2051 |      0 |      0 |          0 |
+|   u_attention          |              attention_top |       3126 |       3126 |       0 |    0 | 2279 |      0 |      0 |         13 |
+|     (u_attention)      |              attention_top |         31 |         31 |       0 |    0 |  823 |      0 |      0 |          0 |
+|     u_matrix           |          matrix_multiplier |        449 |        449 |       0 |    0 |  350 |      0 |      0 |         10 |
+|       (u_matrix)       |          matrix_multiplier |         94 |         94 |       0 |    0 |  324 |      0 |      0 |          0 |
+|       dot_inst         |                dot_product |        357 |        357 |       0 |    0 |   26 |      0 |      0 |         10 |
+|     u_scaling          |               scaling_unit |        579 |        579 |       0 |    0 |   52 |      0 |      0 |          2 |
+|     u_softmax          |               softmax_unit |       1306 |       1306 |       0 |    0 |  500 |      0 |      0 |          0 |
+|       (u_softmax)      |               softmax_unit |       1094 |       1094 |       0 |    0 |  500 |      0 |      0 |          0 |
+|       exp0             |                    exp_lut |         54 |         54 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       exp1             |                  exp_lut_0 |         54 |         54 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       exp2             |                  exp_lut_1 |         54 |         54 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       exp3             |                  exp_lut_2 |         54 |         54 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     u_value            | attention_value_multiplier |        761 |        761 |       0 |    0 |  554 |      0 |      0 |          1 |
++------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
